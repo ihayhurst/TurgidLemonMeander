@@ -50,9 +50,22 @@ Matplotlib is still used for legacy and CLI-driven graph generation, but the pri
  - Clone this repo: `git clone https://github.com/ihayhurst/TurgidLemonMeander.git`
  - `cd TurgidLemonMeander`
  - Fetch the containers: `docker-compose pull` (The Pi 3 can take 4 hours to build it otherwise)
- - Start the containers: `docker-compose up -d` 
+ - Start the containers: `docker-compose up -d`
  - Also note, if the sensor isn't working, the stack won't start (/dev/i2c is required)
    - set the environment variable DUMMY_SENSOR=True or in the config pi-gpio/config.py DUMMY_SENSOR = True
+
+ ## Building. if we're on a Pi4 and want to build
+ - # Build the new flask image
+  ```
+  docker compose  \
+    -f docker-compose.yml \
+    -f socker-compose.build \
+    build flask
+  ```
+ - # Push it to Docker Hub
+  ```
+  docker compose push flask
+  ```
 
 ## To-Do:
  - See project [plans](https://github.com/ihayhurst/TurgidLemonMeander/projects/1)

@@ -2,16 +2,15 @@ services:
 
   flask:
     image: 'ihayhurst/tlmweather:latest'
-    build: ./flask
+    pull_policy: always
     container_name: flask
     restart: always
     environment:
-      - FLASK_DEBUG=1
-      - TEMPLATES_AUTO_RELOAD=1
+      - FLASK_DEBUG=0
+      - TEMPLATES_AUTO_RELOAD=0
       - APP_NAME=WeatherReport
       - TZ=Europe/London
     volumes:
-      - './flask:/app'
       - './data-log/:/app/app/website/data-log'
     expose:
       - 8080
@@ -33,13 +32,6 @@ services:
     restart: always
     ports:
       - '80:80'
-
- # redis:
- #   image: redis
- #   container_name: redis
- #   restart: always
- #   sysctls:
- #     net.core.somaxconn: "1024"
 
 volumes:
   app: {}
