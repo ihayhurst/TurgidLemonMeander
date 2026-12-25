@@ -87,7 +87,7 @@ def website_about():
     if app_name:
         message = f"""Hello from {app_name}, a flask ver {flaskVer}
                     app running in a Docker container
-                    behind Nginx! with redis and hot code load"""
+                    behind Nginx."""
         return render_template("about.html", message=message, envprint=envprint)
 
     return render_template("about.html", message="Hello from flask")
