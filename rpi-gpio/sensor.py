@@ -19,10 +19,10 @@ if not USE_DUMMY:
         port = 1
         address = 0x76
         bus = smbus2.SMBus(port)
-        bme280.load_calibration_params(bus, address)
+        calibration = bme280.load_calibration_params(bus, address)
 
         def read():
-            data = bme280.sample(bus, address)
+            data = bme280.sample(bus, address, calibration)
             return {
                 "temperature": round(data.temperature, 2),
                 "humidity": round(data.humidity, 2),

@@ -1,22 +1,22 @@
-FROM python:3.11-slim-bullseye
 
-COPY files/etc/apt/ /etc/apt/
+FROM python:3.15-slim-trixie
 
-# runtime setup
 ARG VERSION
-ENV DOCKER_RPI_GPIO_VERSION ${VERSION}
-ENV PIP_EXTRA_INDEX_URL=https://www.piwheels.org/simple
-ENV PYTHONUNBUFFERED 1
-ENV PYTHONPATH /usr/lib/python3/dist-packages
+ENV DOCKER_RPI_GPIO_VERSION=${VERSION}
 
-ADD requirements.txt /root/
-WORKDIR /root
-RUN pip install pip --upgrade && \
-    pip install -r requirements.txt
-ADD *.py /root/
-
+ENV PYTHONUNBUFFERED=1
 ENV TZ=Europe/London
-RUN ln -snf /usr/share/timezone/$TZ /etc/localtime && echo $TZ >/etc/timezone
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN python -m pip install --no-cache-dir --upgrade pip && \
+    python -m pip install --no-cache-dir -r requirements.txt
+
+COPY *.py .
 
 VOLUME ["/data-log"]
-CMD ["python3", "log.py"]
+
+CMD ["python", "log.py"]
+
