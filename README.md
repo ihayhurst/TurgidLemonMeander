@@ -2,7 +2,7 @@
 A follow-up project of [temp-report](https://github.com/stuarthayhurst/temp-report),using a Raspberry Pi and BME280 sensor to monitor temperature, humidity and barometric pressure. Data is logged continuously and visualised via a Flask-based website, with interactive navigation of historical readings.
 
 Containers:
- - flask: python 3.11 flask website using uWSGI on port 8080
+ - flask: python 3.15 flask website using uWSGI on port 8080
  - nginx: Nginx reverse proxy uWSGI 8080 to port 80
  - log: python  reading rpi I2c BME280 sensor and logging it
 
@@ -49,8 +49,8 @@ Matplotlib is still used for legacy and CLI-driven graph generation, but the pri
  ### Setting up the project:
  - Clone this repo: `git clone https://github.com/ihayhurst/TurgidLemonMeander.git`
  - `cd TurgidLemonMeander`
- - Fetch the containers: `docker-compose pull` (The Pi 3 can take 4 hours to build it otherwise)
- - Start the containers: `docker-compose up -d`
+ - Fetch the containers: `docker compose pull` (The Pi 3 can take 4 hours to build it otherwise)
+ - Start the containers: `docker compose up -d`
  - Also note, if the sensor isn't working, the stack won't start (/dev/i2c is required)
    - set the environment variable DUMMY_SENSOR=True or in the config pi-gpio/config.py DUMMY_SENSOR = True
 
@@ -64,8 +64,18 @@ Matplotlib is still used for legacy and CLI-driven graph generation, but the pri
   ```
  - #### Push it to Docker Hub
   ```
-  docker compose push flask
+  docker compose \
+    -f docker-compose.yml \
+    -f docker-compose.build.yml \
+    push flask
+
   ```
+ ### Starting up on the remote Pi
+ - I built an image on a pi4 and then pushed to a repository, and pulled it on the target pi
+```
+  docker compose pull flask
+  docker compose up -d --no-deps --force-recreate flask
+````
 
 ## To-Do:
  - See project [plans](https://github.com/ihayhurst/TurgidLemonMeander/projects/1)
