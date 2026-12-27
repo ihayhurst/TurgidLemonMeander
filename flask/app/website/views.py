@@ -105,9 +105,12 @@ def get_current_air_temp():
     return "hot"
 
 def get_current_bme280_reading():
+    logger_endpoint = current_app.config.get(
+       "LOGGER_ENDPOINT",
+       "http://rpi-gpio:5000/current"
+    )
     try:
-        resp = requests.get("http://rpi-gpio:5000/current", timeout=1)
-        #resp = requests.get("http://juniper.local:5000/current", timeout=1)
+        resp = requests.get(logger_endpoint, timeout=1)
         resp.raise_for_status()
         print(resp.json())
         return resp.json()

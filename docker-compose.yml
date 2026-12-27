@@ -18,6 +18,8 @@ services:
   log:
     build: ./rpi-gpio
     container_name: rpi-gpio
+    environment:
+     LOGGER_HOST: ${LOGGER_HOST:-${HOSTNAME:-unknown}} 
     volumes:
       - './data-log/:/data-log/'
     devices:

@@ -12,6 +12,7 @@ class Config(object):
     PRESSURE_MAX = 1053
     TEMP_MAX = 40
     TEMP_MIN = -10
+    LOGGER_ENDPOINT = 'http://juniper.local:5000/current'
 
 class Production(Config):
     SECRET_KEY = 'newexternalsecret'
