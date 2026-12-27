@@ -1,11 +1,16 @@
+import os
+import socket
 from time import sleep
-from sensor import read
+from sensor import read, SENSOR_MODE
 import threading
 from flask import Flask, jsonify
 import config
 
 delay = config.delay
 DT_LOG_FORMAT = config.log_date_format
+HOSTNAME = os.getenv("LOGGER_HOST", socket.gethostname())
+SENSOR_MODE = "unknown"
+
 
 app = Flask(__name__)
 
@@ -30,9 +35,13 @@ def log_loop():
               f"{sample['humidity']} "
               f"{sample['pressure']}")
 
-        latest_sample.update(sample)
+        latest_sample.update({
+            **sample,
+            "hostname": HOSTNAME,
+            "sensor_mode": SENSOR_MODE,
+         })
 
-        with open("/data-log/hpt.log", "+a") as f:
+        with open("/data-log/Random-hpt.log", "+a") as f:
             f.write(f"[{sample['timestamp']}] "
                     f"{sample['temperature']} "
                     f"{sample['humidity']} "

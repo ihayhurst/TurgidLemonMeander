@@ -34,6 +34,7 @@ if not USE_DUMMY:
         print(f"[WARN] Falling back to dummy sensor: {e}")
         USE_DUMMY = True
 
+SENSOR_MODE = "dummy" if USE_DUMMY else "bme280"
 
 if USE_DUMMY:
     # Dummy sensor behaves realistically
