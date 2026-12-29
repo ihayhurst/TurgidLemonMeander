@@ -9,7 +9,7 @@ import config
 delay = config.delay
 DT_LOG_FORMAT = config.log_date_format
 HOSTNAME = os.getenv("LOGGER_HOST", socket.gethostname())
-SENSOR_MODE = "unknown"
+#SENSOR_MODE = "unknown"
 
 
 app = Flask(__name__)
@@ -41,7 +41,7 @@ def log_loop():
             "sensor_mode": SENSOR_MODE,
          })
 
-        with open("/data-log/Random-hpt.log", "+a") as f:
+        with open("/data-log/hpt.log", "+a") as f:
             f.write(f"[{sample['timestamp']}] "
                     f"{sample['temperature']} "
                     f"{sample['humidity']} "
